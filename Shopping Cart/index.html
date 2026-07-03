@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inkwell & Paper — Shop</title>
+<style>
+:root {
+  --paper: #f6f1e6;
+  --paper-raised: #fffdf8;
+  --ink: #241f1a;
+  --ink-soft: #5c534a;
+  --rule: #d8cfbe;
+  --oxblood: #7a2e2e;
+  --oxblood-dark: #5e2222;
+  --gold: #a9863f;
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+.utility {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+header.site-header {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.75rem 2rem 1.25rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand-mark {
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.brand-tag {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#search-input {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  border-radius: var(--radius);
+  width: 240px;
+  color: var(--ink);
+}
+
+#search-input:focus {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 1px;
+}
+
+main.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 0;
+  align-items: start;
+}
+
+.shop-panel {
+  padding: 1.5rem 2rem 3rem;
+}
+
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.shop-toolbar h2 {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+#sort-select {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+#product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.1rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.card-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.card-category {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.card-price {
+  font-size: 0.98rem;
+  color: var(--oxblood);
+  margin: 0.2rem 0 0.5rem;
+  font-weight: bold;
+}
+
+.btn-add {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-add:hover {
+  background: var(--oxblood-dark);
+}
+
+.btn-add:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---- Cart / receipt panel ---- */
+
+aside.cart-panel {
+  background: var(--paper-raised);
+  border-left: 1px solid var(--rule);
+  min-height: 100%;
+  padding: 1.75rem 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.cart-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cart-header h2 {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+#cart-count {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+#cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 60px;
+}
+
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cart-line-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.cart-line-name {
+  font-size: 0.86rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-line-meta {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.btn-qty {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.btn-qty:hover {
+  border-color: var(--oxblood);
+}
+
+.cart-line-qty {
+  font-size: 0.8rem;
+  min-width: 14px;
+  text-align: center;
+}
+
+.btn-remove {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0 0 0 0.2rem;
+}
+
+.btn-remove:hover {
+  color: var(--oxblood);
+}
+
+.cart-footer {
+  border-top: 1px dashed var(--rule);
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cart-footer-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+#cart-total {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--oxblood);
+  font-weight: bold;
+}
+
+.empty-note {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 760px) {
+  main.layout {
+    grid-template-columns: 1fr;
+  }
+  aside.cart-panel {
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+  #search-input {
+    width: 100%;
+  }
+  header.site-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">Inkwell &amp; Paper</span>
+    <span class="brand-tag">Books · Stationery</span>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search-input" placeholder="Search by title…" aria-label="Search items by name" />
+  </div>
+</header>
+
+<main class="layout">
+  <section class="shop-panel">
+    <div class="shop-toolbar">
+      <h2>All items</h2>
+      <select id="sort-select" aria-label="Sort by price">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+    <div id="product-grid"></div>
+  </section>
+
+  <aside class="cart-panel">
+    <div class="cart-header">
+      <h2>Your basket</h2>
+      <span id="cart-count" class="utility">0</span>
+    </div>
+    <div id="cart-list"></div>
+    <div class="cart-footer">
+      <span class="cart-footer-label">Total</span>
+      <span id="cart-total">₦0</span>
+    </div>
+  </aside>
+</main>
+
+<script src="./app.js"></script>
+
+</body>
+</html>
